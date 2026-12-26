@@ -34,7 +34,8 @@ typedef struct {
   bool did_get_column;
   ColumnData column_data;
 
-  char debug_buffer[TREE_SITTER_SERIALIZATION_BUFFER_SIZE];
+  // Holds a log message or an external scanner's state, which may fill all of it.
+  char debug_buffer[TREE_SITTER_SERIALIZATION_BUFFER_SIZE + 8];
 } Lexer;
 
 void ts_lexer_init(Lexer *self);
